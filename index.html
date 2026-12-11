@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irbis Joalharia</title>
+<meta name="claude:search" content="Loja online da Irbis, uma marca de joalharia personalizada em português. Mostra pulseiras, colares e presentes em fundo branco, com a Pulseira Olhar em destaque, vídeos a preto e branco de leopardos e um carrinho de compras. É uma montra de e-commerce minimalista, ao estilo de uma loja Shopify.">
+<meta name="description" content="Irbis — joalharia personalizada. Pulseiras e colares gravados com o olhar, o nome ou a data de quem amas.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+/* VOICE: calma, elegante, íntima; poucas cores e muito ar.
+   IDEA: montra de joalharia minimalista, peças em fundo branco.
+   PICTURE: vídeo real do olhar do leopardo e fotos reais das peças.
+   COLOUR and TYPE: branco, preto, marfim e dourado; Cormorant + Jost.
+   LAYOUT: hero de vídeo, grelha de produtos, destaque, banners, rodapé. */
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/Jost.woff2) format("woff2");font-weight:300 600;font-display:swap}
+:root{--ink:#0B0B0B;--paper:#FFFFFF;--ivory:#F4F1EA;--gold:#C9A45C;--gold-d:#A8873F;--mute:#6E6E6E;--line:#E6E2D9;--serif:"Cormorant",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top: announcement + header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:color .35s,background .35s,box-shadow .35s}
+.bar{height:34px;display:grid;place-items:center;background:var(--ink);color:#EDE8DD;font-size:12.5px;letter-spacing:.02em;overflow:hidden;transition:height .35s}
+.bar p{white-space:nowrap}
+.bar b{color:var(--gold);font-weight:500}
+.hdr{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad)}
+.hdr nav{display:flex;gap:28px;font-size:14px}
+.hdr nav a,.hdr .right a,.hdr .right button{position:relative;padding:4px 0}
+.hdr nav a::after,.hdr .right a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.hdr nav a:hover::after,.hdr .right a:hover::after{transform:scaleX(1)}
+.logo{display:block;width:118px;color:inherit}
+.logo svg{width:100%;height:auto;overflow:visible}
+.logo .e{transform-box:fill-box;transform-origin:center;animation:blink 7s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.right{display:flex;justify-content:flex-end;gap:26px;font-size:14px;align-items:center}
+.cartbtn{display:flex;gap:6px;align-items:center}
+.cartbtn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:11.5px;font-weight:500}
+.menu{display:none}
+.top.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:saturate(1.2) blur(8px)}
+.top.solid .bar{height:0}
+.mnav{display:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 30px;border:1px solid currentColor;font-size:14px;letter-spacing:.02em;transition:background .3s,color .3s,border-color .3s}
+.btn.light{color:#fff}.btn.light:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.dark:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,.05) 46%,rgba(0,0,0,.72) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);z-index:2;text-align:center;padding:0 var(--pad)}
+.hero .pre{font-size:14px;color:#fff;margin-bottom:14px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(44px,7.4vw,104px);font-weight:300;margin-bottom:28px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{font-style:italic}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .scroll{position:absolute;right:var(--pad);bottom:28px;z-index:2;font-size:12px;color:#d8d2c4;display:flex;gap:10px;align-items:center}
+.hero .scroll i{display:block;width:1px;height:36px;background:linear-gradient(#fff,transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(64px,10vw,128px) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,4vw,44px);flex-wrap:wrap}
+.head h2{font-size:clamp(34px,4.4vw,58px)}
+.head p{color:var(--mute);max-width:46ch;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{height:38px;padding:0 18px;border:1px solid var(--line);border-radius:19px;font-size:13.5px;transition:all .25s}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px) clamp(12px,1.6vw,22px)}
+.card{position:relative;cursor:pointer}
+.card[hidden]{display:none}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff;border:1px solid #F0EDE6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph .b{opacity:0;transform:scale(1.06)}
+.card:hover .ph .b,.card:focus-within .ph .b{opacity:1;transform:scale(1)}
+.card:hover .ph .a{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--ink);color:#fff;font-size:11.5px;padding:5px 10px;letter-spacing:.02em}
+.badge.g{background:var(--gold);color:var(--ink)}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:44px;background:rgba(255,255,255,.95);color:var(--ink);font-size:13.5px;border:1px solid var(--ink);opacity:0;transform:translateY(10px);transition:all .35s}
+.card:hover .quick,.card:focus-within .quick{opacity:1;transform:none}
+.quick:hover{background:var(--ink);color:#fff}
+.meta{padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.meta h3{font-family:var(--sans);font-size:14.5px;font-weight:400;letter-spacing:.01em}
+.meta .p{font-size:14.5px;white-space:nowrap}
+.sub{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--mute);font-size:13px}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:linear-gradient(135deg,#E9D29A,#B8913F)}
+.dot.s{background:linear-gradient(135deg,#F2F2F2,#A9A9A9)}
+
+/* ---------- feature: pulseira olhar ---------- */
+.feature{display:grid;grid-template-columns:1.05fr 1fr;background:var(--ivory)}
+.f-media{position:relative}
+.f-eye{position:sticky;top:0;height:100svh;overflow:hidden;background:#111}
+.f-eye img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.f-eye figcaption{position:absolute;left:24px;bottom:22px;color:#e6e0d3;font-size:12.5px}
+.f-copy{padding:clamp(64px,9vw,140px) clamp(24px,6vw,96px)}
+.eyebrow{color:var(--gold-d);font-size:14px;margin-bottom:14px}
+.f-copy h2{font-size:clamp(42px,5.4vw,76px);margin-bottom:22px}
+.lede{font-size:17px;color:#2b2b2b;max-width:46ch}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;margin:34px 0 18px;padding:22px 0;border-top:1px solid #DDD7CA;border-bottom:1px solid #DDD7CA}
+.buy .price{font-family:var(--serif);font-size:40px;line-height:1}
+.fin{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid #CFC8B8;border-radius:19px;font-size:13.5px;transition:border-color .2s,background .2s}
+.chip .dot{width:16px;height:16px}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+.buy .btn{grid-column:1/-1;width:100%}
+.note{font-size:13px;color:var(--mute)}
+.steps{list-style:none;margin-top:clamp(44px,6vw,72px);display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.steps .th{aspect-ratio:4/5;overflow:hidden;background:#fff}
+.steps .th img{width:100%;height:100%;object-fit:cover}
+.steps h3{font-size:26px;margin-bottom:4px}
+.steps p{color:#3a3a3a;font-size:14.5px;max-width:40ch}
+.steps .k{font-family:var(--serif);font-style:italic;color:var(--gold-d);font-size:18px}
+
+/* ---------- film quote ---------- */
+.film{position:relative;height:88svh;min-height:480px;overflow:hidden;background:#000;color:#fff;display:grid;place-items:center;text-align:center}
+.film video,.film .poster{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;opacity:.78}
+.film .in{position:relative;z-index:2;padding:0 var(--pad)}
+.film blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5.6vw,84px);line-height:1.04;max-width:16ch;margin:0 auto}
+.film blockquote .w{display:inline-block;opacity:.18;transition:opacity .2s}
+.film p{margin-top:24px;color:#ddd6c8;font-size:15px}
+
+/* ---------- category tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+.tile{position:relative;display:block}
+.tile .fr{aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.tile img{width:100%;height:118%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.tile h3{font-size:30px}
+
+/* ---------- promises ---------- */
+.promises{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.promises div{padding:34px var(--pad);text-align:center}
+.promises div+div{border-left:1px solid var(--line)}
+.promises h3{font-size:24px;margin-bottom:6px}
+.promises p{color:var(--mute);font-size:14px;max-width:32ch;margin:0 auto}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(32px,7vw,120px);align-items:center;max-width:1180px;margin:0 auto}
+.story .vid{position:relative;aspect-ratio:9/14;overflow:hidden;background:#111}
+.story video,.story .vid img{width:100%;height:100%;object-fit:cover}
+.story .vid small{position:absolute;left:14px;bottom:12px;color:#ddd;font-size:12px}
+.story h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:22px}
+.story p{font-size:16.5px;color:#2e2e2e;max-width:50ch}
+.story p+p{margin-top:14px}
+.story .sig{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-d)}
+
+/* ---------- faq ---------- */
+.faqw{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,6vw,96px);max-width:1180px;margin:0 auto}
+.faqw h2{font-size:clamp(36px,4.2vw,56px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;transition:transform .3s;color:var(--gold-d)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:#3d3d3d;max-width:62ch}
+
+/* ---------- newsletter ---------- */
+.news{background:var(--ivory);text-align:center}
+.news h2{font-size:clamp(34px,4.2vw,54px);margin-bottom:10px}
+.news p{color:#4a4a4a}
+.news form{display:flex;max-width:460px;margin:28px auto 0;border-bottom:1px solid var(--ink)}
+.news input{flex:1;min-width:0;height:50px;border:0;background:transparent;font:inherit;font-size:15px;outline:none}
+.news button{padding:0 6px 0 16px;font-size:14px}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--ink);color:#CFC9BC;padding:clamp(56px,7vw,88px) var(--pad) 28px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer.site .logo{color:#F4F1EA;width:132px;margin-bottom:16px}
+footer.site h4{font-family:var(--sans);font-weight:500;color:#F4F1EA;font-size:14px;margin-bottom:14px}
+footer.site ul{list-style:none;display:grid;gap:8px;font-size:14px}
+footer.site a:hover{color:var(--gold)}
+.legal{margin-top:48px;padding-top:22px;border-top:1px solid #2a2a2a;font-size:12.5px;color:#8f8a80;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- drawer ---------- */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer h3{font-size:30px}
+.x{font-size:28px;line-height:1;width:40px;height:40px}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.item img{width:72px;aspect-ratio:4/5;object-fit:cover;border:1px solid #F0EDE6}
+.item small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.item button{font-size:12.5px;color:var(--mute);text-decoration:underline;margin-top:6px}
+.empty{color:var(--mute);padding:28px 0}
+.drawer footer{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:16px}
+.ship{font-size:12.5px;color:var(--mute)}
+.ship .track{height:3px;background:var(--line);margin-top:8px}
+.ship .track i{display:block;height:100%;background:var(--gold);transition:width .4s}
+
+/* ---------- product dialog ---------- */
+dialog{border:0;padding:0;max-width:min(980px,94vw);width:100%;max-height:92svh;margin:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;min-height:0}
+.pd .gal{display:grid;grid-template-columns:1fr;gap:2px;background:#F3F0EA;align-content:start;max-height:92svh;overflow:auto}
+.pd .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.pd .info{padding:36px 34px;overflow:auto;max-height:92svh;display:flex;flex-direction:column;gap:16px}
+.pd h3{font-size:40px}
+.pd .pp{font-size:18px}
+.pd .desc{color:#3d3d3d}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:8px}
+.pd input[type=text]{width:100%;height:48px;border:1px solid #CFC8B8;padding:0 14px;font:inherit;font-size:15px}
+.pd input[type=text]:focus{outline:none;border-color:var(--ink)}
+.up{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;border:1px dashed #CFC8B8;padding:12px;cursor:pointer}
+.up:hover{border-color:var(--ink)}
+.up .pv{width:84px;aspect-ratio:1;background:var(--ivory);overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center}
+.up .pv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.up b{font-weight:500;display:block}
+.up span{font-size:13px;color:var(--mute)}
+.pd .close{position:absolute;top:10px;right:12px;z-index:3;background:#fff;border-radius:50%}
+.pd .btn{width:100%}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 20px;font-size:14px;opacity:0;pointer-events:none;transition:all .35s;z-index:120;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- reveal defaults (JS animates) ---------- */
+.js [data-r]{opacity:0;transform:translateY(26px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ .hdr{grid-template-columns:1fr auto 1fr;height:62px}
+ .hdr nav,.right .help{display:none}
+ .menu{display:block;font-size:14px;justify-self:start}
+ .logo{width:96px}
+ .mnav{display:grid;position:fixed;top:96px;left:0;right:0;background:#fff;color:var(--ink);padding:10px var(--pad) 24px;gap:4px;z-index:59;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+ .top.solid ~ .mnav{top:62px}
+ .mnav.on{opacity:1;transform:none;pointer-events:auto}
+ .mnav a{padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .quick{display:none}
+ .feature{grid-template-columns:1fr}
+ .f-eye{position:relative;height:72svh}
+ .tiles{grid-template-columns:1fr 1fr}
+ .tiles .tile:last-child{grid-column:1/-1}
+ .tiles .tile:last-child .fr{aspect-ratio:16/10}
+ .promises{grid-template-columns:1fr}
+ .promises div+div{border-left:0;border-top:1px solid var(--line)}
+ .story{grid-template-columns:1fr}
+ .story .vid{max-width:360px;aspect-ratio:4/5}
+ .faqw{grid-template-columns:1fr}
+ .pd{grid-template-columns:1fr}
+ .pd .gal{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+ .pd .info{max-height:none;padding:24px 20px 28px}
+ dialog{max-height:94svh;overflow:auto}
+}
+@media (max-width:520px){
+ .bar{font-size:11.5px}
+ .hero .scroll{display:none}
+ .steps li{grid-template-columns:88px 1fr;gap:16px}
+ .steps h3{font-size:22px}
+ .meta{flex-direction:column;gap:2px}
+ .tiles{grid-template-columns:1fr}
+ .tiles .tile:last-child .fr{aspect-ratio:3/4}
+ .fcols{grid-template-columns:1fr}
+ .buy{grid-template-columns:1fr}
+ .fin{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .js [data-r]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<div class="top" id="top">
+ <div class="bar"><p>Portes grátis a partir de 40 € · <b>Gravação incluída</b> em todas as peças</p></div>
+ <header class="hdr">
+  <button class="menu" id="menubtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <nav aria-label="Principal"><a href="#loja">Loja</a><a href="#olhar">Pulseira Olhar</a><a href="#presentes">Presentes</a><a href="#sobre">Sobre</a></nav>
+  <a class="logo" href="#topo" aria-label="Irbis, início"><svg viewBox="310 140 577 233" aria-hidden="true"><g fill="currentColor"><path transform="translate(306.30,365.00) scale(0.30000,-0.30000)" d="M53.3997802734375 0Q51.19976806640625 0 51.19976806640625 6.0Q51.19976806640625 12 53.3997802734375 12Q92.399658203125 12 104.59963989257812 25.300018310546875Q116.79962158203125 38.60003662109375 116.79962158203125 81V267.9998779296875Q116.79962158203125 303.39984130859375 109.89962768554688 319.6998291015625Q102.9996337890625 335.99981689453125 84.399658203125 335.99981689453125Q75.7996826171875 335.99981689453125 64.69970703125 332.5998229980469Q53.5997314453125 329.1998291015625 38.59979248046875 321.79986572265625Q34.59979248046875 320.79986572265625 32.09979248046875 326.3998718261719Q29.59979248046875 331.9998779296875 33.3997802734375 333.79986572265625L162.80010986328125 394.20001220703125Q165.60009765625 395.20001220703125 166.60009765625 395.20001220703125Q169.20013427734375 395.20001220703125 172.20016479492188 392.5999755859375Q175.2001953125 389.99993896484375 175.2001953125 386.7999267578125Q175.2001953125 378.79986572265625 174.2001953125 347.9999084472656Q173.2001953125 317.199951171875 173.2001953125 269.19989013671875V81Q173.2001953125 38.60003662109375 184.7001953125 25.300018310546875Q196.2001953125 12 236.00006103515625 12Q239.00006103515625 12 239.00006103515625 6.0Q239.00006103515625 0 236.00006103515625 0Q218.4000244140625 0 194.79998779296875 1.0Q171.199951171875 2 144.59991455078125 2Q118.9998779296875 2 95.39984130859375 1.0Q71.7998046875 0 53.3997802734375 0Z"/><path transform="translate(403.20,365.00) scale(0.30000,-0.30000)" d="M143.4002685546875 271 138.6002197265625 281.60003662109375Q176.000244140625 327.4000244140625 200.20028686523438 351.8000183105469Q224.40032958984375 376.20001220703125 241.80035400390625 385.70001220703125Q259.20037841796875 395.20001220703125 275.0003662109375 395.20001220703125Q296.0003662109375 395.20001220703125 316.5003967285156 383.2999572753906Q337.00042724609375 371.39990234375 337.00042724609375 353.59979248046875Q337.00042724609375 341.399658203125 328.5003662109375 332.2995910644531Q320.00030517578125 323.19952392578125 304.40020751953125 323.19952392578125Q290.60009765625 323.19952392578125 281.7000732421875 330.99957275390625Q272.800048828125 338.79962158203125 263.1000671386719 346.09967041015625Q253.40008544921875 353.39971923828125 236.60009765625 353.39971923828125Q228.0001220703125 353.39971923828125 217.900146484375 348.0997314453125Q207.8001708984375 342.79974365234375 190.7001953125 325.2998046875Q173.6002197265625 307.79986572265625 143.4002685546875 271ZM44.59991455078125 0Q41.59991455078125 0 41.59991455078125 6.0Q41.59991455078125 12 44.59991455078125 12Q83.59979248046875 12 95.3997802734375 25.300018310546875Q107.19976806640625 38.60003662109375 107.19976806640625 81V278.599853515625Q107.19976806640625 311.99981689453125 99.3997802734375 327.2998046875Q91.59979248046875 342.59979248046875 72.1998291015625 342.59979248046875Q62.39984130859375 342.59979248046875 48.79986572265625 338.6997985839844Q35.19989013671875 334.7998046875 17.7999267578125 327.7998046875Q13.7999267578125 326.59979248046875 11.399932861328125 331.7998046875Q8.99993896484375 336.99981689453125 12.59991455078125 338.7998046875L129.20025634765625 394Q132.00030517578125 395.20001220703125 134.60028076171875 395.20001220703125Q142.40032958984375 395.20001220703125 153.00033569335938 373.9999694824219Q163.600341796875 352.7999267578125 163.600341796875 312.599853515625V81Q163.600341796875 52.60003662109375 170.80035400390625 37.500030517578125Q178.0003662109375 22.4000244140625 199.100341796875 17.20001220703125Q220.2003173828125 12 261.40020751953125 12Q264.6002197265625 12 264.6002197265625 6.0Q264.6002197265625 0 261.40020751953125 0Q236.8001708984375 0 204.30014038085938 1.0Q171.80010986328125 2 135.800048828125 2Q110.20001220703125 2 86.19998168945312 1.0Q62.199951171875 0 44.59991455078125 0Z"/><path transform="translate(527.40,365.00) scale(0.30000,-0.30000)" d="M252.80023193359375 -13Q213.8001708984375 -13 176.0001220703125 -0.299957275390625Q138.2000732421875 12.40008544921875 102.80010986328125 42.40008544921875L150.0003662109375 131.4005126953125Q150.0003662109375 85.2003173828125 172.80032348632812 57.40020751953125Q195.60028076171875 29.60009765625 227.20022583007812 17.900054931640625Q258.8001708984375 6.20001220703125 284.0001220703125 6.20001220703125Q342.39990234375 6.20001220703125 374.8997497558594 51.0Q407.39959716796875 95.79998779296875 407.39959716796875 180.39990234375Q407.39959716796875 272.79986572265625 370.99969482421875 319.3997802734375Q334.59979248046875 365.99969482421875 278.9998779296875 365.99969482421875Q237.60003662109375 365.99969482421875 202.80014038085938 340.5998840332031Q168.000244140625 315.2000732421875 137.80035400390625 282.80029296875L129.600341796875 290.00030517578125Q150.600341796875 313.4002685546875 176.90029907226562 338.7001953125Q203.20025634765625 364.0001220703125 236.80020141601562 381.50006103515625Q270.400146484375 399 312.40008544921875 399Q354.80010986328125 399 391.1001281738281 378.5Q427.400146484375 358 450.10015869140625 317.0Q472.8001708984375 276 472.8001708984375 213.79998779296875Q472.8001708984375 138 440.50018310546875 87.5Q408.2001953125 37 357.6002197265625 12.0Q307.000244140625 -13 252.80023193359375 -13ZM40.7999267578125 -4.60003662109375Q36.7999267578125 -5.60003662109375 34.7999267578125 -1.500030517578125Q32.7999267578125 2.5999755859375 35.99993896484375 5.199951171875Q64.599853515625 24.79986572265625 79.1998291015625 43.899932861328125Q93.7998046875 63 93.7998046875 103V596.9998779296875Q93.7998046875 632.599853515625 86.89981079101562 648.8998413085938Q79.99981689453125 665.1998291015625 61.39984130859375 665.1998291015625Q45.19989013671875 665.1998291015625 15.5999755859375 651.7998657226562Q11.5999755859375 649.9998779296875 9.499969482421875 655.9998779296875Q7.39996337890625 661.9998779296875 10.99993896484375 662.9998779296875L136.20025634765625 724Q139.20025634765625 725 141.20025634765625 725Q143.80029296875 725 146.90032958984375 722.4999694824219Q150.0003662109375 719.9999389648438 150.0003662109375 716.7999267578125V46.400146484375Z"/><path transform="translate(695.40,365.00) scale(0.30000,-0.30000)" d="M53.3997802734375 0Q51.19976806640625 0 51.19976806640625 6.0Q51.19976806640625 12 53.3997802734375 12Q92.399658203125 12 104.59963989257812 25.300018310546875Q116.79962158203125 38.60003662109375 116.79962158203125 81V267.9998779296875Q116.79962158203125 303.39984130859375 109.89962768554688 319.6998291015625Q102.9996337890625 335.99981689453125 84.399658203125 335.99981689453125Q75.7996826171875 335.99981689453125 64.69970703125 332.5998229980469Q53.5997314453125 329.1998291015625 38.59979248046875 321.79986572265625Q34.59979248046875 320.79986572265625 32.09979248046875 326.3998718261719Q29.59979248046875 331.9998779296875 33.3997802734375 333.79986572265625L162.80010986328125 394.20001220703125Q165.60009765625 395.20001220703125 166.60009765625 395.20001220703125Q169.20013427734375 395.20001220703125 172.20016479492188 392.5999755859375Q175.2001953125 389.99993896484375 175.2001953125 386.7999267578125Q175.2001953125 378.79986572265625 174.2001953125 347.9999084472656Q173.2001953125 317.199951171875 173.2001953125 269.19989013671875V81Q173.2001953125 38.60003662109375 184.7001953125 25.300018310546875Q196.2001953125 12 236.00006103515625 12Q239.00006103515625 12 239.00006103515625 6.0Q239.00006103515625 0 236.00006103515625 0Q218.4000244140625 0 194.79998779296875 1.0Q171.199951171875 2 144.59991455078125 2Q118.9998779296875 2 95.39984130859375 1.0Q71.7998046875 0 53.3997802734375 0Z"/><path transform="translate(792.30,365.00) scale(0.30000,-0.30000)" d="M100.4002685546875 325.2001953125Q100.4002685546875 299.4002685546875 113.500244140625 281.30029296875Q126.6002197265625 263.2003173828125 147.40017700195312 250.50030517578125Q168.20013427734375 237.80029296875 190.80010986328125 225.60028076171875Q216.60009765625 213.20025634765625 239.80010986328125 198.500244140625Q263.0001220703125 183.80023193359375 278.20013427734375 163.40020751953125Q293.400146484375 143.00018310546875 293.400146484375 110.400146484375Q293.400146484375 78.400146484375 277.3001403808594 50.700103759765625Q261.20013427734375 23.00006103515625 229.40011596679688 6.000030517578125Q197.60009765625 -11 151.60003662109375 -11Q127.4000244140625 -11 104.0 -4.70001220703125Q80.5999755859375 1.5999755859375 55.59991455078125 19.199951171875Q53.59991455078125 21.199951171875 51.59991455078125 24.199951171875Q49.59991455078125 27.199951171875 49.59991455078125 31.199951171875L47.59991455078125 108.60028076171875Q47.59991455078125 111.60028076171875 53.09991455078125 112.10028076171875Q58.59991455078125 112.60028076171875 59.59991455078125 109.80029296875Q72.19989013671875 76.2003173828125 90.19992065429688 53.500244140625Q108.199951171875 30.8001708984375 130.89999389648438 19.500091552734375Q153.60003662109375 8.20001220703125 180.4000244140625 8.20001220703125Q212.39984130859375 8.20001220703125 229.79977416992188 23.89996337890625Q247.19970703125 39.59991455078125 245.5997314453125 71.1998291015625Q244.79974365234375 99.99981689453125 231.09976196289062 118.09982299804688Q217.3997802734375 136.1998291015625 196.7998046875 148.49984741210938Q176.1998291015625 160.79986572265625 153.79986572265625 171.79986572265625Q129.19989013671875 183.9998779296875 106.59988403320312 197.59988403320312Q83.9998779296875 211.19989013671875 69.39987182617188 232.29989624023438Q54.79986572265625 253.39990234375 54.79986572265625 286.7999267578125Q54.79986572265625 325.5999755859375 74.9998779296875 350.1999816894531Q95.19989013671875 374.79998779296875 126.2999267578125 386.5999755859375Q157.39996337890625 398.39996337890625 191 398.39996337890625Q209.800048828125 398.39996337890625 227.90005493164062 394.9999694824219Q246.00006103515625 391.5999755859375 264.400146484375 383.39996337890625Q273.400146484375 379.5999755859375 273.400146484375 372.39996337890625Q273.400146484375 356.39990234375 272.400146484375 338.4998474121094Q271.400146484375 320.59979248046875 271.400146484375 299.39971923828125Q271.400146484375 297.19970703125 265.400146484375 297.19970703125Q259.400146484375 297.19970703125 259.400146484375 299.39971923828125Q259.400146484375 321.59967041015625 243.10015869140625 339.5997314453125Q226.8001708984375 357.59979248046875 203.00015258789062 368.0998840332031Q179.20013427734375 378.5999755859375 155.00006103515625 378.5999755859375Q130.6002197265625 378.5999755859375 115.500244140625 366.00006103515625Q100.4002685546875 353.400146484375 100.4002685546875 325.2001953125Z"/></g><path class="e" fill="#C9A45C" d="M318.32,216.89 Q346.82,190.79 375.32,216.89 Q346.82,242.99 318.32,216.89 Z"/><path class="e" fill="#0B0B0B" d="M346.82,204.88 Q352.52,216.89 346.82,228.90 Q341.12,216.89 346.82,204.88 Z"/><path class="e" fill="#C9A45C" d="M707.42,216.89 Q735.92,190.79 764.42,216.89 Q735.92,242.99 707.42,216.89 Z"/><path class="e" fill="#0B0B0B" d="M735.92,204.88 Q741.62,216.89 735.92,228.90 Q730.22,216.89 735.92,204.88 Z"/></svg></a>
+  <div class="right"><a class="help" href="#faq">Ajuda</a><button class="cartbtn" id="cartbtn" aria-label="Abrir carrinho">Carrinho <span class="n" id="count">0</span></button></div>
+ </header>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="#loja">Loja</a><a href="#olhar">Pulseira Olhar</a><a href="#presentes">Presentes</a><a href="#sobre">Sobre</a><a href="#faq">Ajuda</a></nav>
+
+<main id="topo">
+<section class="hero" aria-label="Irbis">
+ <video id="herov" src="media/hero-olhar.mp4" poster="media/hero-olhar.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+ <div class="in">
+  <p class="pre">Joalharia personalizada</p>
+  <h1>Grava o <em>olhar</em><br>de quem amas.</h1>
+  <div class="ctas"><a class="btn light" href="#olhar">Descobrir a Pulseira Olhar</a><a class="btn light" href="#loja">Ver a loja</a></div>
+ </div>
+ <div class="scroll" aria-hidden="true"><i></i>Desliza</div>
+</section>
+
+<section class="sec" id="loja">
+ <div class="head" data-r>
+  <div><h2>Mais oferecidas</h2><p>Cada peça é gravada por encomenda, com o olhar, o nome ou a data que escolheres.</p></div>
+  <div class="tabs" role="group" aria-label="Filtrar peças">
+   <button data-f="all" aria-pressed="true">Tudo</button><button data-f="pulseira" aria-pressed="false">Pulseiras</button><button data-f="colar" aria-pressed="false">Colares</button><button data-f="presente" aria-pressed="false">Presentes</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="feature" id="olhar">
+ <div class="f-media"><figure class="f-eye"><img id="eyeimg" src="img/olho.webp" alt="Olho humano em grande plano, a preto e branco" loading="lazy"><figcaption>Uma fotografia nítida chega.</figcaption></figure></div>
+ <div class="f-copy">
+  <p class="eyebrow" data-r>A nossa peça principal</p>
+  <h2 data-r>Pulseira Olhar</h2>
+  <p class="lede" data-r>Envias-nos uma fotografia dos olhos de quem amas e nós gravamo-los a laser numa pulseira de aço inoxidável. Um presente que só ela vai reconhecer.</p>
+  <div class="buy" data-r>
+   <span class="price">34 €</span>
+   <div class="fin" role="group" aria-label="Acabamento">
+    <button class="chip" data-k="Dourado" aria-pressed="true"><i class="dot"></i>Dourado</button>
+    <button class="chip" data-k="Prateado" aria-pressed="false"><i class="dot s"></i>Prateado</button>
+   </div>
+   <button class="btn dark" data-open="pulseira-olhar">Personalizar a minha</button>
+  </div>
+  <p class="note" data-r>Gravação incluída · Enviada numa caixa de oferta</p>
+  <ol class="steps">
+   <li data-r><div class="th"><img src="img/olho-2.webp" alt="Olho humano a preto e branco" loading="lazy"></div><div><span class="k">Primeiro</span><h3>Envia a foto dos olhos</h3><p>Tirada com o telemóvel, com luz natural e sem flash. Se não servir, pedimos-te outra antes de gravar.</p></div></li>
+   <li data-r><div class="th"><img src="img/olhar.webp" alt="Pulseira fina dourada em fundo branco" loading="lazy"></div><div><span class="k">Depois</span><h3>Gravamos a laser</h3><p>A gravação fica no metal, por isso não desaparece com o uso.</p></div></li>
+   <li data-r><div class="th"><img src="img/caixa.webp" alt="Caixa de oferta branca com uma rosa vermelha" loading="lazy"></div><div><span class="k">Por fim</span><h3>Chega pronta a oferecer</h3><p>Numa caixa de oferta, com número de seguimento enviado por email.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="film" aria-label="Citação">
+ <video src="media/perfil.mp4" poster="media/perfil.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+ <div class="in"><blockquote id="quote">Há olhares que não se esquecem.</blockquote><p>Agora, também não se perdem.</p></div>
+</section>
+
+<section class="sec" id="presentes">
+ <div class="head" data-r><div><h2>Para oferecer</h2><p>Escolhe por tipo de peça ou junta uma caixa com rosa a qualquer encomenda.</p></div></div>
+ <div class="tiles">
+  <a class="tile" href="#loja" data-go="pulseira" data-r><div class="fr"><img src="img/pulseiras.webp" alt="Mulher com pulseiras, retrato a preto e branco" loading="lazy"></div><div class="cap"><h3>Pulseiras</h3><span class="link">Ver</span></div></a>
+  <a class="tile" href="#loja" data-go="colar" data-r><div class="fr"><img src="img/colares.webp" alt="Mulher com colar, retrato a preto e branco" loading="lazy"></div><div class="cap"><h3>Colares</h3><span class="link">Ver</span></div></a>
+  <a class="tile" href="#loja" data-go="presente" data-r><div class="fr"><img src="img/presentes.webp" alt="Caixa de oferta preta com joias douradas e flores" loading="lazy"></div><div class="cap"><h3>Presentes</h3><span class="link">Ver</span></div></a>
+ </div>
+</section>
+
+<div class="promises">
+ <div data-r><h3>Gravação incluída</h3><p>O olhar, o nome ou a data, sem custo extra.</p></div>
+ <div data-r><h3>Pré-visualização</h3><p>Validamos a tua foto antes de gravar a peça.</p></div>
+ <div data-r><h3>Caixa de oferta</h3><p>Todas as peças seguem prontas a entregar.</p></div>
+</div>
+
+<section class="sec" id="sobre">
+ <div class="story">
+  <div class="vid" data-r><video src="media/irbis-neve.mp4" poster="media/irbis-neve.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cria de leopardo-das-neves numa árvore"></video><small>Leopardo-das-neves</small></div>
+  <div>
+   <p class="eyebrow" data-r>Porquê Irbis</p>
+   <h2 data-r>O olhar que não se esquece</h2>
+   <p data-r>Irbis é o nome que, na Ásia Central, se dá ao leopardo-das-neves. Vive escondido nas montanhas e quase ninguém o vê. Quem lhe cruza o olhar não o esquece.</p>
+   <p data-r>Foi daí que nasceu a marca: peças discretas, feitas para guardar o que há de mais pessoal. O olhar de quem amas, um nome, uma data.</p>
+   <p class="sig" data-r>Irbis</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+ <div class="faqw">
+  <div data-r><p class="eyebrow">Ajuda</p><h2>Perguntas frequentes</h2></div>
+  <div data-r>
+   <details open><summary>Que foto devo enviar?</summary><p>Uma foto nítida dos dois olhos, de frente, com luz natural e sem flash. Os olhos devem estar bem abertos e a foto não deve ter filtros. Se a foto não servir, pedimos-te outra antes de gravar.</p></details>
+   <details><summary>De que material são as peças?</summary><p>As pulseiras, medalhas e colares são em aço inoxidável, com acabamento dourado ou prateado. A gravação é feita a laser, por isso não sai com o uso.</p></details>
+   <details><summary>Quanto tempo demora a chegar?</summary><p>Cada peça é feita por encomenda. Conta com cerca de 8 a 15 dias úteis entre a encomenda e a entrega, já com a gravação incluída. Recebes o número de seguimento por email.</p></details>
+   <details><summary>Posso devolver?</summary><p>Como cada peça é personalizada, não se aplica o direito de livre resolução de 14 dias. Se a peça chegar com defeito ou diferente do que encomendaste, trocamos ou devolvemos o dinheiro.</p></details>
+   <details><summary>Como cuido da minha joia?</summary><p>Tira-a para tomar banho, nadar ou fazer desporto e evita perfumes e cremes diretamente na peça. Limpa com um pano macio e seco e guarda-a na caixa.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec news">
+ <h2 data-r>10% na primeira encomenda</h2>
+ <p data-r>Recebe as novidades da Irbis e um código de boas-vindas.</p>
+ <form id="news" data-r><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="O teu email" required autocomplete="email"><button type="submit">Subscrever</button></form>
+</section>
+</main>
+
+<footer class="site">
+ <div class="fcols">
+  <div><a class="logo" href="#topo" aria-label="Irbis"><svg viewBox="310 140 577 233" aria-hidden="true"><g fill="currentColor"><path transform="translate(306.30,365.00) scale(0.30000,-0.30000)" d="M53.3997802734375 0Q51.19976806640625 0 51.19976806640625 6.0Q51.19976806640625 12 53.3997802734375 12Q92.399658203125 12 104.59963989257812 25.300018310546875Q116.79962158203125 38.60003662109375 116.79962158203125 81V267.9998779296875Q116.79962158203125 303.39984130859375 109.89962768554688 319.6998291015625Q102.9996337890625 335.99981689453125 84.399658203125 335.99981689453125Q75.7996826171875 335.99981689453125 64.69970703125 332.5998229980469Q53.5997314453125 329.1998291015625 38.59979248046875 321.79986572265625Q34.59979248046875 320.79986572265625 32.09979248046875 326.3998718261719Q29.59979248046875 331.9998779296875 33.3997802734375 333.79986572265625L162.80010986328125 394.20001220703125Q165.60009765625 395.20001220703125 166.60009765625 395.20001220703125Q169.20013427734375 395.20001220703125 172.20016479492188 392.5999755859375Q175.2001953125 389.99993896484375 175.2001953125 386.7999267578125Q175.2001953125 378.79986572265625 174.2001953125 347.9999084472656Q173.2001953125 317.199951171875 173.2001953125 269.19989013671875V81Q173.2001953125 38.60003662109375 184.7001953125 25.300018310546875Q196.2001953125 12 236.00006103515625 12Q239.00006103515625 12 239.00006103515625 6.0Q239.00006103515625 0 236.00006103515625 0Q218.4000244140625 0 194.79998779296875 1.0Q171.199951171875 2 144.59991455078125 2Q118.9998779296875 2 95.39984130859375 1.0Q71.7998046875 0 53.3997802734375 0Z"/><path transform="translate(403.20,365.00) scale(0.30000,-0.30000)" d="M143.4002685546875 271 138.6002197265625 281.60003662109375Q176.000244140625 327.4000244140625 200.20028686523438 351.8000183105469Q224.40032958984375 376.20001220703125 241.80035400390625 385.70001220703125Q259.20037841796875 395.20001220703125 275.0003662109375 395.20001220703125Q296.0003662109375 395.20001220703125 316.5003967285156 383.2999572753906Q337.00042724609375 371.39990234375 337.00042724609375 353.59979248046875Q337.00042724609375 341.399658203125 328.5003662109375 332.2995910644531Q320.00030517578125 323.19952392578125 304.40020751953125 323.19952392578125Q290.60009765625 323.19952392578125 281.7000732421875 330.99957275390625Q272.800048828125 338.79962158203125 263.1000671386719 346.09967041015625Q253.40008544921875 353.39971923828125 236.60009765625 353.39971923828125Q228.0001220703125 353.39971923828125 217.900146484375 348.0997314453125Q207.8001708984375 342.79974365234375 190.7001953125 325.2998046875Q173.6002197265625 307.79986572265625 143.4002685546875 271ZM44.59991455078125 0Q41.59991455078125 0 41.59991455078125 6.0Q41.59991455078125 12 44.59991455078125 12Q83.59979248046875 12 95.3997802734375 25.300018310546875Q107.19976806640625 38.60003662109375 107.19976806640625 81V278.599853515625Q107.19976806640625 311.99981689453125 99.3997802734375 327.2998046875Q91.59979248046875 342.59979248046875 72.1998291015625 342.59979248046875Q62.39984130859375 342.59979248046875 48.79986572265625 338.6997985839844Q35.19989013671875 334.7998046875 17.7999267578125 327.7998046875Q13.7999267578125 326.59979248046875 11.399932861328125 331.7998046875Q8.99993896484375 336.99981689453125 12.59991455078125 338.7998046875L129.20025634765625 394Q132.00030517578125 395.20001220703125 134.60028076171875 395.20001220703125Q142.40032958984375 395.20001220703125 153.00033569335938 373.9999694824219Q163.600341796875 352.7999267578125 163.600341796875 312.599853515625V81Q163.600341796875 52.60003662109375 170.80035400390625 37.500030517578125Q178.0003662109375 22.4000244140625 199.100341796875 17.20001220703125Q220.2003173828125 12 261.40020751953125 12Q264.6002197265625 12 264.6002197265625 6.0Q264.6002197265625 0 261.40020751953125 0Q236.8001708984375 0 204.30014038085938 1.0Q171.80010986328125 2 135.800048828125 2Q110.20001220703125 2 86.19998168945312 1.0Q62.199951171875 0 44.59991455078125 0Z"/><path transform="translate(527.40,365.00) scale(0.30000,-0.30000)" d="M252.80023193359375 -13Q213.8001708984375 -13 176.0001220703125 -0.299957275390625Q138.2000732421875 12.40008544921875 102.80010986328125 42.40008544921875L150.0003662109375 131.4005126953125Q150.0003662109375 85.2003173828125 172.80032348632812 57.40020751953125Q195.60028076171875 29.60009765625 227.20022583007812 17.900054931640625Q258.8001708984375 6.20001220703125 284.0001220703125 6.20001220703125Q342.39990234375 6.20001220703125 374.8997497558594 51.0Q407.39959716796875 95.79998779296875 407.39959716796875 180.39990234375Q407.39959716796875 272.79986572265625 370.99969482421875 319.3997802734375Q334.59979248046875 365.99969482421875 278.9998779296875 365.99969482421875Q237.60003662109375 365.99969482421875 202.80014038085938 340.5998840332031Q168.000244140625 315.2000732421875 137.80035400390625 282.80029296875L129.600341796875 290.00030517578125Q150.600341796875 313.4002685546875 176.90029907226562 338.7001953125Q203.20025634765625 364.0001220703125 236.80020141601562 381.50006103515625Q270.400146484375 399 312.40008544921875 399Q354.80010986328125 399 391.1001281738281 378.5Q427.400146484375 358 450.10015869140625 317.0Q472.8001708984375 276 472.8001708984375 213.79998779296875Q472.8001708984375 138 440.50018310546875 87.5Q408.2001953125 37 357.6002197265625 12.0Q307.000244140625 -13 252.80023193359375 -13ZM40.7999267578125 -4.60003662109375Q36.7999267578125 -5.60003662109375 34.7999267578125 -1.500030517578125Q32.7999267578125 2.5999755859375 35.99993896484375 5.199951171875Q64.599853515625 24.79986572265625 79.1998291015625 43.899932861328125Q93.7998046875 63 93.7998046875 103V596.9998779296875Q93.7998046875 632.599853515625 86.89981079101562 648.8998413085938Q79.99981689453125 665.1998291015625 61.39984130859375 665.1998291015625Q45.19989013671875 665.1998291015625 15.5999755859375 651.7998657226562Q11.5999755859375 649.9998779296875 9.499969482421875 655.9998779296875Q7.39996337890625 661.9998779296875 10.99993896484375 662.9998779296875L136.20025634765625 724Q139.20025634765625 725 141.20025634765625 725Q143.80029296875 725 146.90032958984375 722.4999694824219Q150.0003662109375 719.9999389648438 150.0003662109375 716.7999267578125V46.400146484375Z"/><path transform="translate(695.40,365.00) scale(0.30000,-0.30000)" d="M53.3997802734375 0Q51.19976806640625 0 51.19976806640625 6.0Q51.19976806640625 12 53.3997802734375 12Q92.399658203125 12 104.59963989257812 25.300018310546875Q116.79962158203125 38.60003662109375 116.79962158203125 81V267.9998779296875Q116.79962158203125 303.39984130859375 109.89962768554688 319.6998291015625Q102.9996337890625 335.99981689453125 84.399658203125 335.99981689453125Q75.7996826171875 335.99981689453125 64.69970703125 332.5998229980469Q53.5997314453125 329.1998291015625 38.59979248046875 321.79986572265625Q34.59979248046875 320.79986572265625 32.09979248046875 326.3998718261719Q29.59979248046875 331.9998779296875 33.3997802734375 333.79986572265625L162.80010986328125 394.20001220703125Q165.60009765625 395.20001220703125 166.60009765625 395.20001220703125Q169.20013427734375 395.20001220703125 172.20016479492188 392.5999755859375Q175.2001953125 389.99993896484375 175.2001953125 386.7999267578125Q175.2001953125 378.79986572265625 174.2001953125 347.9999084472656Q173.2001953125 317.199951171875 173.2001953125 269.19989013671875V81Q173.2001953125 38.60003662109375 184.7001953125 25.300018310546875Q196.2001953125 12 236.00006103515625 12Q239.00006103515625 12 239.00006103515625 6.0Q239.00006103515625 0 236.00006103515625 0Q218.4000244140625 0 194.79998779296875 1.0Q171.199951171875 2 144.59991455078125 2Q118.9998779296875 2 95.39984130859375 1.0Q71.7998046875 0 53.3997802734375 0Z"/><path transform="translate(792.30,365.00) scale(0.30000,-0.30000)" d="M100.4002685546875 325.2001953125Q100.4002685546875 299.4002685546875 113.500244140625 281.30029296875Q126.6002197265625 263.2003173828125 147.40017700195312 250.50030517578125Q168.20013427734375 237.80029296875 190.80010986328125 225.60028076171875Q216.60009765625 213.20025634765625 239.80010986328125 198.500244140625Q263.0001220703125 183.80023193359375 278.20013427734375 163.40020751953125Q293.400146484375 143.00018310546875 293.400146484375 110.400146484375Q293.400146484375 78.400146484375 277.3001403808594 50.700103759765625Q261.20013427734375 23.00006103515625 229.40011596679688 6.000030517578125Q197.60009765625 -11 151.60003662109375 -11Q127.4000244140625 -11 104.0 -4.70001220703125Q80.5999755859375 1.5999755859375 55.59991455078125 19.199951171875Q53.59991455078125 21.199951171875 51.59991455078125 24.199951171875Q49.59991455078125 27.199951171875 49.59991455078125 31.199951171875L47.59991455078125 108.60028076171875Q47.59991455078125 111.60028076171875 53.09991455078125 112.10028076171875Q58.59991455078125 112.60028076171875 59.59991455078125 109.80029296875Q72.19989013671875 76.2003173828125 90.19992065429688 53.500244140625Q108.199951171875 30.8001708984375 130.89999389648438 19.500091552734375Q153.60003662109375 8.20001220703125 180.4000244140625 8.20001220703125Q212.39984130859375 8.20001220703125 229.79977416992188 23.89996337890625Q247.19970703125 39.59991455078125 245.5997314453125 71.1998291015625Q244.79974365234375 99.99981689453125 231.09976196289062 118.09982299804688Q217.3997802734375 136.1998291015625 196.7998046875 148.49984741210938Q176.1998291015625 160.79986572265625 153.79986572265625 171.79986572265625Q129.19989013671875 183.9998779296875 106.59988403320312 197.59988403320312Q83.9998779296875 211.19989013671875 69.39987182617188 232.29989624023438Q54.79986572265625 253.39990234375 54.79986572265625 286.7999267578125Q54.79986572265625 325.5999755859375 74.9998779296875 350.1999816894531Q95.19989013671875 374.79998779296875 126.2999267578125 386.5999755859375Q157.39996337890625 398.39996337890625 191 398.39996337890625Q209.800048828125 398.39996337890625 227.90005493164062 394.9999694824219Q246.00006103515625 391.5999755859375 264.400146484375 383.39996337890625Q273.400146484375 379.5999755859375 273.400146484375 372.39996337890625Q273.400146484375 356.39990234375 272.400146484375 338.4998474121094Q271.400146484375 320.59979248046875 271.400146484375 299.39971923828125Q271.400146484375 297.19970703125 265.400146484375 297.19970703125Q259.400146484375 297.19970703125 259.400146484375 299.39971923828125Q259.400146484375 321.59967041015625 243.10015869140625 339.5997314453125Q226.8001708984375 357.59979248046875 203.00015258789062 368.0998840332031Q179.20013427734375 378.5999755859375 155.00006103515625 378.5999755859375Q130.6002197265625 378.5999755859375 115.500244140625 366.00006103515625Q100.4002685546875 353.400146484375 100.4002685546875 325.2001953125Z"/></g><path class="e" fill="#C9A45C" d="M318.32,216.89 Q346.82,190.79 375.32,216.89 Q346.82,242.99 318.32,216.89 Z"/><path class="e" fill="#0B0B0B" d="M346.82,204.88 Q352.52,216.89 346.82,228.90 Q341.12,216.89 346.82,204.88 Z"/><path class="e" fill="#C9A45C" d="M707.42,216.89 Q735.92,190.79 764.42,216.89 Q735.92,242.99 707.42,216.89 Z"/><path class="e" fill="#0B0B0B" d="M735.92,204.88 Q741.62,216.89 735.92,228.90 Q730.22,216.89 735.92,204.88 Z"/></svg></a><p style="max-width:32ch">Joalharia personalizada. Gravamos o olhar de quem amas.</p></div>
+  <div><h4>Loja</h4><ul><li><a href="#olhar">Pulseira Olhar</a></li><li><a href="#loja" data-go="pulseira">Pulseiras</a></li><li><a href="#loja" data-go="colar">Colares</a></li><li><a href="#loja" data-go="presente">Presentes</a></li></ul></div>
+  <div><h4>Ajuda</h4><ul><li><a href="#faq">Envios e prazos</a></li><li><a href="#faq">Trocas e devoluções</a></li><li><a href="#faq">Cuidados</a></li></ul></div>
+  <div><h4>Contacto</h4><ul><li>ola@irbis.pt</li><li>Instagram @irbis.joias</li><li>Seg. a sex., 10h–18h</li></ul></div>
+ </div>
+ <div class="legal"><span>© 2026 Irbis Joalharia</span><span>Fotografias e vídeos: Pexels. As fotos das peças são ilustrativas até termos as do fornecedor. Preços, prazos e contactos são exemplos.</span></div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+ <header><h3>Carrinho</h3><button class="x" id="close" aria-label="Fechar carrinho">×</button></header>
+ <div class="items" id="items"></div>
+ <footer>
+  <div class="ship" id="ship"></div>
+  <div class="tot"><span>Total</span><span id="total">0 €</span></div>
+  <button class="btn dark" id="checkout">Finalizar compra</button>
+  <p class="note" id="checkoutnote"></p>
+ </footer>
+</aside>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+ <form method="dialog" class="pd" id="dform">
+  <button class="x close" value="cancel" aria-label="Fechar">×</button>
+  <div class="gal" id="dgal"></div>
+  <div class="info">
+   <div><h3 id="dtitle">Peça</h3><p class="pp" id="dprice"></p></div>
+   <p class="desc" id="ddesc"></p>
+   <div id="dfin"><p class="lbl">Acabamento</p><div class="fin" style="justify-content:flex-start" role="group" aria-label="Acabamento"><button type="button" class="chip" data-k="Dourado" aria-pressed="true"><i class="dot"></i>Dourado</button><button type="button" class="chip" data-k="Prateado" aria-pressed="false"><i class="dot s"></i>Prateado</button></div></div>
+   <div id="dtextw"><label class="lbl" for="dtext">Texto a gravar</label><input type="text" id="dtext" maxlength="28"></div>
+   <div id="dfilew"><p class="lbl" id="dfilelbl">Foto</p><label class="up"><span class="pv" id="dprev">Sem foto</span><span><b id="dfilet">Carregar foto</b><span>JPG ou PNG. Também podes enviar depois da compra.</span></span><input type="file" id="dfile" accept="image/*" class="sr"></label></div>
+   <button type="button" class="btn dark" id="dadd">Adicionar ao carrinho</button>
+   <p class="note">Gravação incluída. Peça feita por encomenda.</p>
+  </div>
+ </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
